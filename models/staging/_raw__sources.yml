@@ -1,0 +1,67 @@
+version: 2
+
+sources:
+  - name: raw
+    database: imdb_bronze_db
+    tables:
+      - name: advanced_movies_details
+        columns:
+          - name: link
+            data_type: varchar
+          - name: writers
+            data_type: variant
+          - name: directors
+            data_type: variant
+          - name: stars
+            data_type: variant
+          - name: budget
+            data_type: varchar
+          - name: opening_weekend_gross
+            data_type: varchar
+          - name: grossworldwide
+            data_type: varchar
+          - name: gross_us_canada
+            data_type: varchar
+          - name: release_date
+            data_type: varchar
+          - name: countries_origin
+            data_type: variant
+          - name: filming_locations
+            data_type: variant
+          - name: production_company
+            data_type: variant
+          - name: awards_content
+            data_type: varchar
+          - name: genres
+            data_type: variant
+          - name: languages
+            data_type: variant
+          - name: _ingested_at
+            data_type: timestamp_ntz
+          - name: _source_file
+            data_type: varchar
+
+      - name: imdb_movies
+        columns:
+          - name: title
+            data_type: varchar
+          - name: year
+            data_type: number
+          - name: duration
+            data_type: varchar
+          - name: mpa
+            data_type: varchar
+          - name: rating
+            data_type: float
+          - name: votes
+            data_type: varchar
+          - name: meta_score
+            data_type: number
+          - name: description
+            data_type: varchar
+          - name: movie_link
+            data_type: varchar
+          - name: _ingested_at
+            data_type: timestamp_ntz
+          - name: _source_file
+            data_type: varchar
