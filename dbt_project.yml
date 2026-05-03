@@ -36,7 +36,13 @@ clean-targets:         # directories to be removed by `dbt clean`
 # using the `{{ config(...) }}` macro.
 
 models:
-  my_new_project:
-    # Applies to all files under models/example/
-    example:
-      +materialized: table
+  imdb_data_engineering:
+
+  staging:
+    +database: IMDB_SILVER_DB
+    +schema: staging
+    +materialized: view
+  marts:
+    +database: IMDB_GOLD_DB
+    +schema: marts
+    +materialized: table

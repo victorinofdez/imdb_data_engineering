@@ -1,67 +1,92 @@
-version: 2
-
 sources:
   - name: raw
     database: imdb_bronze_db
     tables:
-      - name: advanced_movies_details
-        columns:
-          - name: link
-            data_type: varchar
-          - name: writers
-            data_type: variant
-          - name: directors
-            data_type: variant
-          - name: stars
-            data_type: variant
-          - name: budget
-            data_type: varchar
-          - name: opening_weekend_gross
-            data_type: varchar
-          - name: grossworldwide
-            data_type: varchar
-          - name: gross_us_canada
-            data_type: varchar
-          - name: release_date
-            data_type: varchar
-          - name: countries_origin
-            data_type: variant
-          - name: filming_locations
-            data_type: variant
-          - name: production_company
-            data_type: variant
-          - name: awards_content
-            data_type: varchar
-          - name: genres
-            data_type: variant
-          - name: languages
-            data_type: variant
-          - name: _ingested_at
-            data_type: timestamp_ntz
-          - name: _source_file
-            data_type: varchar
 
       - name: imdb_movies
         columns:
           - name: title
-            data_type: varchar
+            description: Official title of the movie.
+
           - name: year
-            data_type: number
+            description: Release year of the movie.
+
           - name: duration
-            data_type: varchar
+            description: Total runtime of the movie.
+
           - name: mpa
-            data_type: varchar
+            description: Age classification according to the Motion Picture Association (e.g., PG, PG-13, R).
+
           - name: rating
-            data_type: float
+            description: Average IMDb user rating on a scale from 1 to 10.
+
           - name: votes
-            data_type: varchar
+            description: Total number of user votes received on IMDb.
+
           - name: meta_score
-            data_type: number
+            description: Metacritic score associated with the movie.
+
           - name: description
-            data_type: varchar
+            description: Short plot summary or movie description.
+
           - name: movie_link
-            data_type: varchar
+            description: Official IMDb URL used as the unique movie identifier.
+
           - name: _ingested_at
-            data_type: timestamp_ntz
+            description: Timestamp indicating when the record was loaded into the system.
+
           - name: _source_file
-            data_type: varchar
+            description: Source file name from which the record was ingested.
+
+      - name: advanced_movies_details
+        columns:
+          - name: link
+            description: IMDb URL used to relate this table with imdb_movies.
+
+          - name: writers
+            description: List of writers or screenwriters of the movie.
+
+          - name: directors
+            description: List of directors responsible for the movie.
+
+          - name: stars
+            description: List of main cast members.
+
+          - name: budget
+            description: Estimated production budget of the movie.
+
+          - name: opening_weekend_gross
+            description: Revenue generated during the opening weekend.
+
+          - name: grossworldwide
+            description: Total worldwide box office revenue.
+
+          - name: gross_us_canada
+            description: Total box office revenue earned in the United States and Canada.
+
+          - name: release_date
+            description: Official movie release date.
+
+          - name: countries_origin
+            description: List of countries where the movie was produced.
+
+          - name: filming_locations
+            description: Main locations where the movie was filmed.
+
+          - name: production_company
+            description: List of production companies associated with the movie.
+
+          - name: awards_content
+            description: Information related to awards, nominations, and recognitions received.
+
+          - name: genres
+            description: List of movie genres associated with the film.
+
+          - name: languages
+            description: Languages spoken or used in the movie.
+
+          - name: _ingested_at
+            description: Timestamp indicating when the record was loaded into the system.
+
+          - name: _source_file
+            description: Source file name from which the record was ingested.
