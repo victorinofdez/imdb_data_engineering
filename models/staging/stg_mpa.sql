@@ -1,5 +1,4 @@
 with 
-
 source as (
 
     select * from {{ source('raw', 'imdb_movies') }}
@@ -17,12 +16,9 @@ all_mpa as (
 
 final as (
     select 
-        row_number() over (order by mpa_name) as genre_id,
+        {{ dbt_utils.generate_surrogate_key(['mpa_name']) }} as mpa_id,
         mpa_name
     from all_mpa
 )
 
 select * from final
-
--- problema que tengo una remezcla de sistemas de clasificación de edades, no un único estándar.
--- solucion posibla hacer una nueva tabla estandarizando por familias...

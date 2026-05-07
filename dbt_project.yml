@@ -2,7 +2,7 @@
 # Name your project! Project names should contain only lowercase characters
 # and underscores. A good package name should reflect your organization's
 # name or the intended use of these models
-name: 'my_new_project'
+name: 'imdb_data_engineering'
 version: '1.0.0'
 config-version: 2
 
@@ -38,11 +38,25 @@ clean-targets:         # directories to be removed by `dbt clean`
 models:
   imdb_data_engineering:
 
-  staging:
+    staging:
+      +database: IMDB_SILVER_DB
+      +schema: staging
+      +materialized: view
+
+    intermediate:
+      +database: IMDB_SILVER_DB
+      +schema: intermediate
+      +materialized: table
+
+    marts:
+      +database: IMDB_GOLD_DB
+      +schema: marts
+      +materialized: table
+
+seeds:
+  imdb_data_engineering:
     +database: IMDB_SILVER_DB
-    +schema: staging
-    +materialized: view
-  marts:
-    +database: IMDB_GOLD_DB
-    +schema: marts
-    +materialized: table
+    +schema: seeds
+    +quote_columns: false
+    genre_mapping:
+      +enabled: true

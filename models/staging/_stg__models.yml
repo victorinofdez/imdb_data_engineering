@@ -1,0 +1,153 @@
+# models/staging/_stg__models.yml
+
+version: 2
+
+models:
+  - name: stg_movie
+    description: |
+      Staging model for basic movie information from IMDb.
+      Cleaned and typed data from imdb_movies source with:
+      - Surrogate keys generated for movie_id and mpa_id
+      - Parsed and cleaned duration (minutes as integer)
+      - Parsed and cleaned votes (removed commas, converted to integer)
+      - Title cleaned (removed leading numbers like "1. ")
+    
+    columns:
+      - name: movie_id
+        description: |
+          Surrogate key (MD5 hash) generated from IMDb movie ID (tt1234567).
+          This is the primary key for the movies dimension.
+        tests:
+          - unique
+          - not_null
+
+      - name: mpa_id
+        description: |
+          Surrogate key (MD5 hash) generated from MPA rating.
+          Foreign key to stg_mpa dimension table.
+        tests:
+          - not_null
+
+      - name: title
+        description: |
+          Official movie title with leading numbering removed.
+          Original format: "1. The Shawshank Redemption"
+          Cleaned format: "The Shawshank Redemption"
+        tests:
+          - not_null
+
+      - name: description
+        description: Short plot summary or movie description from IMDb
+        tests:
+          - not_null
+
+      - name: release_year
+        description: Year the movie was released
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1888  # First motion picture (Roundhay Garden Scene)
+              max_value: 2030  # Future releases
+
+      - name: duration_min
+        description: |
+          Total runtime in minutes (parsed from "XXX min" format).
+          Null if duration information was not available.
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 900  # Longest films are ~14 hours
+              where: "duration_min is not null"
+
+      - name: imdb_rating
+        description: |
+          Average IMDb user rating on a scale from 1.0 to 10.0.
+          Based on user votes aggregated by IMDb.
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1.0
+              max_value: 10.0
+
+      - name: total_votes
+        description: |
+          Total number of user votes received on IMDb.
+          Parsed from string format (removed commas, converted to integer).
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10000000
+
+      - name: meta_score
+        description: |
+          Metacritic score (0-100 scale).
+          Null if no Metacritic review available.
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 100
+              where: "meta_score is not null"
+
+      - name: imdb_url
+        description: |
+          Official IMDb URL for the movie.
+          Format: https://www.imdb.com/title/tt1234567/
+          Used to extract movie_id and join with advanced_movies_details.
+        tests:
+          - unique
+          - not_null
+          
+  - name: stg_genre
+    description: Dimension table for movie genres with base genre mapping
+    columns:
+      - name: genre_id
+        description: Surrogate key for genre
+        tests:
+          - unique
+          - not_null
+      
+      - name: genre_name
+        description: Specific genre name from IMDb
+        tests:
+          - unique
+          - not_null
+      
+      - name: base_genre
+        description: Industry-standard base genre
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Action', 'Adventure', 'Animation', 'Biography', 
+                       'Comedy', 'Crime', 'Documentary', 'Drama', 'Family',
+                       'Fantasy', 'History', 'Horror', 'Music', 'Musical',
+                       'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller',
+                       'War', 'Western']
+
+  - name: stg_movie_genres
+    description: Bridge table connecting movies to genres (many-to-many)
+    columns:
+      - name: movie_genre_id
+        description: Surrogate key for this relationship
+        tests:
+          - unique
+          - not_null
+      
+      - name: movie_id
+        description: Foreign key to movies
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_movie')
+              field: movie_id
+      
+      - name: genre_id
+        description: Foreign key to genres
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_genre')
+              field: genre_id
+      
+      - name: is_primary
+        description: True if this is the primary genre for the movie

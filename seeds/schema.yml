@@ -1,0 +1,32 @@
+version: 2
+
+seeds:
+  - name: genre_mapping
+    description: |
+      Manual mapping of IMDb-specific genres to industry-standard base genres.
+      Maps 192 unique IMDb genre tags to 21 base categories for analysis.
+    config:
+      column_types:
+        genre_name: varchar
+        base_genre: varchar
+    columns:
+      - name: genre_name
+        description: The specific genre tag as it appears in IMDb data
+        tests:
+          - unique
+          - not_null
+
+      - name: base_genre
+        description: |
+          Industry-standard base genre. One of:
+          Action, Adventure, Animation, Biography, Comedy, Crime, Documentary,
+          Drama, Family, Fantasy, History, Horror, Music, Musical, Mystery,
+          Romance, Sci-Fi, Sport, Thriller, War, Western
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Action', 'Adventure', 'Animation', 'Biography', 
+                       'Comedy', 'Crime', 'Documentary', 'Drama', 'Family',
+                       'Fantasy', 'History', 'Horror', 'Music', 'Musical',
+                       'Mystery', 'Romance', 'Sci-Fi', 'Sport', 'Thriller',
+                       'War', 'Western']
